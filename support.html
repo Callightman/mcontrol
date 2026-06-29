@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destek — PCO Master</title>
+  <meta name="description" content="PCO Master desteği. Sık sorulan sorular, giriş yardımı ve iletişim bilgileri.">
+  <meta property="og:title" content="Destek — PCO Master">
+  <meta property="og:description" content="PCO Master destek sayfası. Sık sorulan sorular ve iletişim.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0B2E27; --bg-deep: #071e1a;
+      --sf: rgba(255,255,255,0.03); --sf-up: rgba(255,255,255,0.06);
+      --ac: #A8FF53; --ac-dim: rgba(168,255,83,0.1); --ac-glow: rgba(168,255,83,0.25);
+      --tx: #F2F7F4; --mu: rgba(242,247,244,0.5);
+      --bd: rgba(168,255,83,0.1); --bd-sub: rgba(255,255,255,0.06);
+      --sp: cubic-bezier(0.32,0.72,0,1); --ex: cubic-bezier(0.16,1,0.3,1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--tx); min-height: 100dvh; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(168,255,83,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(168,255,83,0.03) 1px,transparent 1px); background-size: 48px 48px; pointer-events: none; z-index: 0; }
+    .pw { position: relative; z-index: 1; }
+    .nav-o { position: sticky; top: 0; z-index: 100; display: flex; justify-content: center; padding: 1.25rem 1rem 0; pointer-events: none; }
+    .nav-p { pointer-events: all; display: flex; align-items: center; gap: 0.25rem; background: rgba(11,46,39,0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--bd-sub); border-radius: 9999px; padding: 0.4rem 0.4rem 0.4rem 1rem; }
+    .nav-logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--tx); font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; margin-right: 0.375rem; }
+    .nav-links { display: flex; gap: 0.125rem; list-style: none; }
+    .nav-links a { display: block; padding: 0.35rem 0.825rem; border-radius: 9999px; color: var(--mu); text-decoration: none; font-size: 0.825rem; font-weight: 500; transition: color 0.3s var(--ex), background 0.3s var(--ex); }
+    .nav-links a:hover, .nav-links a.act { color: var(--tx); background: var(--sf-up); }
+    .nav-cta { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 1rem; background: var(--ac); color: #071e1a; border-radius: 9999px; text-decoration: none; font-size: 0.78rem; font-weight: 700; transition: transform 0.3s var(--sp), box-shadow 0.3s var(--ex); margin-left: 0.25rem; }
+    .nav-cta:hover { transform: scale(1.04); box-shadow: 0 0 22px var(--ac-glow); }
+    .hamburger { display: none; flex-direction: column; gap: 4.5px; cursor: pointer; padding: 0.5rem; border: none; background: none; margin-left: 0.25rem; }
+    .hamburger span { display: block; width: 18px; height: 1.5px; background: var(--tx); border-radius: 2px; transition: transform 0.35s var(--sp), opacity 0.25s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .mob-menu { display: none; position: fixed; inset: 0; background: rgba(7,30,26,0.96); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; }
+    .mob-menu.open { display: flex; }
+    .mob-menu a { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; color: var(--tx); text-decoration: none; padding: 0.625rem 2rem; opacity: 0; transform: translateY(22px); transition: opacity 0.45s var(--ex), transform 0.45s var(--ex), color 0.2s; }
+    .mob-menu.open a { opacity: 1; transform: translateY(0); }
+    .mob-menu.open a:nth-child(1) { transition-delay: 0.05s; }
+    .mob-menu.open a:nth-child(2) { transition-delay: 0.1s; }
+    .mob-menu.open a:nth-child(3) { transition-delay: 0.15s; }
+    .mob-menu.open a:nth-child(4) { transition-delay: 0.2s; }
+    .mob-menu a:hover { color: var(--ac); }
+    .mob-close { position: absolute; top: 2rem; right: 1.5rem; background: var(--sf-up); border: 1px solid var(--bd-sub); border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--mu); font-size: 1.2rem; text-decoration: none; }
+    /* PAGE HEADER */
+    .pg-hdr { padding: 6rem 1.5rem 4rem; text-align: center; }
+    .pg-lbl { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.875rem; border: 1px solid var(--bd); border-radius: 9999px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ac); margin-bottom: 1.5rem; }
+    .pg-ttl { font-size: clamp(2.25rem,5vw,4rem); font-weight: 800; letter-spacing: -0.038em; line-height: 1.05; margin-bottom: 1rem; }
+    .pg-sub { color: var(--mu); font-size: 1rem; line-height: 1.65; max-width: 520px; margin: 0 auto; }
+    /* CONTACT CARD */
+    .contact-strip { max-width: 800px; margin: 0 auto; padding: 0 1.5rem; }
+    .contact-card { background: rgba(255,255,255,0.02); border: 1px solid var(--bd); border-radius: 1.375rem; padding: 3px; margin-bottom: 3rem; }
+    .contact-inner { background: linear-gradient(135deg,rgba(168,255,83,0.06) 0%,rgba(255,255,255,0.02) 100%); border-radius: calc(1.375rem - 3px); padding: 2rem 2.25rem; box-shadow: inset 0 1px 1px rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+    .contact-text h2 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 0.375rem; }
+    .contact-text p { color: var(--mu); font-size: 0.875rem; line-height: 1.6; }
+    .contact-btn { display: inline-flex; align-items: center; gap: 0.625rem; padding: 0.75rem 1.375rem; background: var(--ac); color: #071e1a; border-radius: 9999px; text-decoration: none; font-weight: 700; font-size: 0.875rem; white-space: nowrap; transition: transform 0.3s var(--sp), box-shadow 0.3s var(--ex); flex-shrink: 0; }
+    .contact-btn:hover { transform: scale(1.04); box-shadow: 0 0 28px var(--ac-glow); }
+    .bi { width: 26px; height: 26px; border-radius: 50%; background: rgba(7,30,26,0.2); display: flex; align-items: center; justify-content: center; transition: transform 0.3s var(--sp); }
+    .contact-btn:hover .bi { transform: translate(2px,-1px) scale(1.1); }
+    /* FAQ */
+    .faq-wrap { max-width: 800px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+    .faq-label { display: inline-block; padding: 0.28rem 0.825rem; border: 1px solid var(--bd); border-radius: 9999px; font-size: 0.67rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ac); margin-bottom: 1.5rem; }
+    .faq-title { font-size: clamp(1.6rem,3vw,2.4rem); font-weight: 800; letter-spacing: -0.032em; margin-bottom: 2rem; }
+    .faq-item { background: rgba(255,255,255,0.02); border: 1px solid var(--bd-sub); border-radius: 1rem; padding: 3px; margin-bottom: 0.625rem; transition: border-color 0.3s var(--ex); }
+    .faq-item.open { border-color: var(--bd); }
+    .faq-q { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.125rem 1.5rem; cursor: pointer; list-style: none; user-select: none; }
+    .faq-q::-webkit-details-marker { display: none; }
+    .faq-q-text { font-size: 0.925rem; font-weight: 600; letter-spacing: -0.01em; color: var(--tx); line-height: 1.4; }
+    .faq-icon { width: 28px; height: 28px; border-radius: 50%; background: var(--sf-up); border: 1px solid var(--bd-sub); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.35s var(--sp), background 0.3s, border-color 0.3s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--ac-dim); border-color: var(--bd); }
+    .faq-a { padding: 0 1.5rem 1.25rem; color: var(--mu); font-size: 0.875rem; line-height: 1.75; display: none; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-a a { color: var(--ac); text-decoration: none; opacity: 0.85; }
+    .faq-a a:hover { opacity: 1; }
+    /* FOOTER */
+    footer { border-top: 1px solid var(--bd-sub); padding: 2.75rem 1.5rem; }
+    .ft-i { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+    .ft-logo { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; color: var(--tx); font-weight: 700; font-size: 0.9rem; }
+    .ft-links { display: flex; flex-wrap: wrap; gap: 0.125rem; list-style: none; }
+    .ft-links a { display: block; padding: 0.35rem 0.7rem; color: var(--mu); text-decoration: none; font-size: 0.82rem; border-radius: 9999px; transition: color 0.25s, background 0.25s; }
+    .ft-links a:hover { color: var(--tx); background: var(--sf-up); }
+    .ft-cp { color: var(--mu); font-size: 0.77rem; width: 100%; text-align: center; margin-top: 1.375rem; padding-top: 1.375rem; border-top: 1px solid var(--bd-sub); }
+    .ft-cp a { color: inherit; text-decoration: none; }
+    .ft-cp a:hover { color: var(--ac); }
+    .rv { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ex), transform 0.7s var(--ex); }
+    .rv.vis { opacity: 1; transform: translateY(0); }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .pg-hdr { padding: 4rem 1.25rem 2.5rem; }
+      .contact-inner { flex-direction: column; align-items: flex-start; }
+      .contact-strip, .faq-wrap { padding: 0 1.25rem 4rem; }
+      .contact-strip { padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="pw">
+
+<div class="mob-menu" id="mm">
+  <a href="index.html">Ana Sayfa</a>
+  <a href="privacy.html">Gizlilik</a>
+  <a href="terms.html">Şartlar</a>
+  <a href="support.html">Destek</a>
+  <a class="mob-close" id="mc" href="#">✕</a>
+</div>
+
+<header class="nav-o">
+  <nav class="nav-p" role="navigation" aria-label="Ana navigasyon">
+    <a href="index.html" class="nav-logo">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M14 2L3 6.5V13C3 19.5 7.5 25.5 14 27C20.5 25.5 25 19.5 25 13V6.5L14 2Z" fill="rgba(168,255,83,0.1)" stroke="#A8FF53" stroke-width="1.25" stroke-linejoin="round"/><circle cx="14" cy="12" r="3.5" fill="#A8FF53"/><circle cx="14" cy="12" r="1.5" fill="#0B2E27"/><path d="M14 15.5C11 18 10.5 21 10.5 21H17.5C17.5 21 17 18 14 15.5Z" fill="#A8FF53" opacity="0.55"/></svg>
+      PCO Master
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="privacy.html">Gizlilik</a></li>
+      <li><a href="terms.html">Şartlar</a></li>
+      <li><a href="support.html" class="act">Destek</a></li>
+    </ul>
+    <a href="mailto:emrahsumer@gmail.com" class="nav-cta">E-posta Gönder</a>
+    <button class="hamburger" id="hb" aria-label="Menüyü aç">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<section class="pg-hdr">
+  <div class="pg-lbl">Yardım</div>
+  <h1 class="pg-ttl">Nasıl yardımcı<br>olabiliriz?</h1>
+  <p class="pg-sub">Sık sorulan sorulara göz atın veya doğrudan bizimle iletişime geçin. Yanıt süremiz 1 iş günüdür.</p>
+</section>
+
+<!-- CONTACT CARD -->
+<div class="contact-strip rv">
+  <div class="contact-card">
+    <div class="contact-inner">
+      <div class="contact-text">
+        <h2>Doğrudan Destek</h2>
+        <p>Sorunuz burada yanıtlanmıyorsa e-posta ile ulaşın.<br>1 iş günü içinde geri döneceğiz.</p>
+      </div>
+      <a href="mailto:emrahsumer@gmail.com" class="contact-btn">
+        E-posta Gönder
+        <span class="bi"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="#071e1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-wrap" aria-labelledby="faq-ttl">
+  <div class="faq-label rv">SSS</div>
+  <h2 class="faq-title rv" id="faq-ttl">Sık Sorulan Sorular</h2>
+
+  <div class="faq-item rv" role="region">
+    <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq1">
+      <span class="faq-q-text">Uygulamaya nasıl giriş yaparım?</span>
+      <span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#A8FF53" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+    </div>
+    <div class="faq-a" id="faq1" role="note">
+      PCO Master'a telefon numaranızla giriş yaparsınız. Uygulama açıldığında telefon numaranızı girin; SMS ile gelen tek kullanımlık doğrulama kodunu (OTP) girerek hesabınıza erişebilirsiniz. Şifre gerekmez.<br><br>
+      Hesabınızın aktif olması için firmanızın yöneticisi tarafından sisteme eklemiş olmanız gerekir. Henüz eklenmemişseniz yöneticinizle iletişime geçin.
+    </div>
+  </div>
+
+  <div class="faq-item rv" role="region">
+    <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq2">
+      <span class="faq-q-text">QR kod okutulmuyor, ne yapmalıyım?</span>
+      <span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#A8FF53" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+    </div>
+    <div class="faq-a" id="faq2" role="note">
+      QR okuma sorunları için şunları deneyin:
+      <br><br>
+      <strong style="color:var(--tx)">1. Kamera izni:</strong> Ayarlar → PCO Master → Kamera izninin "Açık" olduğunu kontrol edin.<br>
+      <strong style="color:var(--tx)">2. Aydınlatma:</strong> QR kodu yeterince aydınlık bir ortamda okutun; fazla parlak ya da çok karanlık ortamlarda okuma zorlaşabilir.<br>
+      <strong style="color:var(--tx)">3. Mesafe:</strong> Kamerayı QR koddan 15–30 cm uzağa tutun, çok yakın ya da çok uzak olmayın.<br>
+      <strong style="color:var(--tx)">4. QR kod durumu:</strong> Etiket yırtık, kirli veya buruşuk olabilir. Bu durumda istasyonu manuel olarak ID ile arayabilirsiniz.<br><br>
+      Sorun devam ederse <a href="mailto:emrahsumer@gmail.com">emrahsumer@gmail.com</a> adresine ulaşın.
+    </div>
+  </div>
+
+  <div class="faq-item rv" role="region">
+    <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq3">
+      <span class="faq-q-text">"Yetkiniz yok" uyarısı ne anlama geliyor?</span>
+      <span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#A8FF53" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+    </div>
+    <div class="faq-a" id="faq3" role="note">
+      Bu mesaj, erişmeye çalıştığınız istasyon veya verinin sizin firmanıza ait olmadığı anlamına gelir. PCO Master, her firmanın verilerini birbirinden tamamen izole eder; başka bir firmanın istasyonlarına erişim teknik olarak mümkün değildir.<br><br>
+      Kendi firmanızın verilerine erişemiyorsanız:
+      <br>— Doğru hesapla giriş yaptığınızı kontrol edin<br>
+      — Firmanızın yöneticisinin sizi doğru organizasyona eklediğinden emin olun<br>
+      — Sorun çözülmezse <a href="mailto:emrahsumer@gmail.com">emrahsumer@gmail.com</a> adresiyle iletişime geçin.
+    </div>
+  </div>
+
+  <div class="faq-item rv" role="region">
+    <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq4">
+      <span class="faq-q-text">Konum izni neden gerekli?</span>
+      <span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#A8FF53" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+    </div>
+    <div class="faq-a" id="faq4" role="note">
+      Konum izni, büyük fabrikalarda ve depolarda istasyon bulma özelliği için gereklidir. Uygulama, yakınızdaki istasyonların yönünü ve mesafesini GPS koordinatlarına göre hesaplar.<br><br>
+      Konum bilginiz yalnızca siz uygulamayı aktif olarak kullandığınız anlarda işlenir. Arka planda veya uygulamayı kullanmadığınız zamanlarda konum takibi yapılmaz.<br><br>
+      Konum iznini reddetmek navigasyon özelliğini devre dışı bırakır, ancak QR okuma ve kayıt işlemleri çalışmaya devam eder.
+    </div>
+  </div>
+
+  <div class="faq-item rv" role="region">
+    <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq5">
+      <span class="faq-q-text">İnternet yokken uygulama çalışır mı?</span>
+      <span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#A8FF53" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+    </div>
+    <div class="faq-a" id="faq5" role="note">
+      Evet. PCO Master, internet bağlantısı olmadan da ziyaret kaydı oluşturmanıza olanak tanır. Bağlantı kesildiğinde kayıtlar cihazda yerel olarak saklanır; bağlantı yeniden kurulduğunda otomatik olarak sunucuyla senkronize edilir.<br><br>
+      Ancak başka bir kullanıcının oluşturduğu verileri görmek veya yeni istasyonlar yüklemek için internet bağlantısı gereklidir.
+    </div>
+  </div>
+
+  <div class="faq-item rv" role="region">
+    <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq6">
+      <span class="faq-q-text">Verilerim güvende mi?</span>
+      <span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#A8FF53" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+    </div>
+    <div class="faq-a" id="faq6" role="note">
+      Evet. Tüm veriler Supabase altyapısında şifreli olarak saklanır (aktarımda TLS, depolamada AES-256). Uygulama çok-kiracılı (multi-tenant) mimarisi sayesinde her firmanın verileri hem uygulama hem de veritabanı katmanında birbirinden tamamen izole edilmiştir.<br><br>
+      Verileriniz asla üçüncü taraflara satılmaz veya pazarlama amacıyla kullanılmaz. Detaylar için <a href="privacy.html">Gizlilik Politikamızı</a> inceleyebilirsiniz.
+    </div>
+  </div>
+
+  <div class="faq-item rv" role="region">
+    <div class="faq-q" role="button" tabindex="0" aria-expanded="false" aria-controls="faq7">
+      <span class="faq-q-text">Hesabımın silinmesini nasıl talep ederim?</span>
+      <span class="faq-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#A8FF53" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+    </div>
+    <div class="faq-a" id="faq7" role="note">
+      Hesabınızın ve kişisel verilerinizin silinmesini talep etmek için <a href="mailto:emrahsumer@gmail.com">emrahsumer@gmail.com</a> adresine "Hesap silme talebi" konusuyla e-posta gönderin. Talebiniz en geç 30 gün içinde işleme alınır.<br><br>
+      Yasal saklama yükümlülükleri kapsamındaki veriler bu süreden sonra silinir.
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <div class="ft-i">
+    <a href="index.html" class="ft-logo">
+      <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><path d="M14 2L3 6.5V13C3 19.5 7.5 25.5 14 27C20.5 25.5 25 19.5 25 13V6.5L14 2Z" fill="rgba(168,255,83,0.1)" stroke="#A8FF53" stroke-width="1.25" stroke-linejoin="round"/><circle cx="14" cy="12" r="3.5" fill="#A8FF53"/><circle cx="14" cy="12" r="1.5" fill="#0B2E27"/><path d="M14 15.5C11 18 10.5 21 10.5 21H17.5C17.5 21 17 18 14 15.5Z" fill="#A8FF53" opacity="0.55"/></svg>
+      PCO Master
+    </a>
+    <ul class="ft-links">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="privacy.html">Gizlilik</a></li>
+      <li><a href="terms.html">Şartlar</a></li>
+      <li><a href="support.html">Destek</a></li>
+    </ul>
+    <div class="ft-cp">© 2026 PCO Master. Tüm hakları saklıdır. &nbsp;·&nbsp; <a href="mailto:emrahsumer@gmail.com">emrahsumer@gmail.com</a></div>
+  </div>
+</footer>
+
+</div>
+<script>
+  const hb = document.getElementById('hb');
+  const mm = document.getElementById('mm');
+  const mc = document.getElementById('mc');
+  function closeMenu() { mm.classList.remove('open'); hb.classList.remove('open'); document.body.style.overflow=''; }
+  hb.addEventListener('click', () => { const o = mm.classList.toggle('open'); hb.classList.toggle('open',o); document.body.style.overflow=o?'hidden':''; });
+  mc.addEventListener('click', e => { e.preventDefault(); closeMenu(); });
+  mm.querySelectorAll('a:not(#mc)').forEach(a => a.addEventListener('click', closeMenu));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    function toggle() {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      // close all
+      document.querySelectorAll('.faq-item.open').forEach(x => {
+        x.classList.remove('open');
+        x.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+      }
+    }
+    btn.addEventListener('click', toggle);
+    btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vis'); obs.unobserve(x.target); } }), { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+  document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

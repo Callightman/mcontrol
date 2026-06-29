@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kullanım Şartları — PCO Master</title>
+  <meta name="description" content="PCO Master uygulamasının kullanım şartları ve koşulları. Uygulamayı kullanarak bu şartları kabul etmiş sayılırsınız.">
+  <meta property="og:title" content="Kullanım Şartları — PCO Master">
+  <meta property="og:description" content="PCO Master uygulamasının kullanım şartları ve koşulları.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0B2E27; --bg-deep: #071e1a;
+      --sf: rgba(255,255,255,0.03); --sf-up: rgba(255,255,255,0.06);
+      --ac: #A8FF53; --ac-dim: rgba(168,255,83,0.1); --ac-glow: rgba(168,255,83,0.25);
+      --tx: #F2F7F4; --mu: rgba(242,247,244,0.5);
+      --bd: rgba(168,255,83,0.1); --bd-sub: rgba(255,255,255,0.06);
+      --sp: cubic-bezier(0.32,0.72,0,1); --ex: cubic-bezier(0.16,1,0.3,1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--tx); min-height: 100dvh; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(168,255,83,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(168,255,83,0.03) 1px,transparent 1px); background-size: 48px 48px; pointer-events: none; z-index: 0; }
+    .pw { position: relative; z-index: 1; }
+    .nav-o { position: sticky; top: 0; z-index: 100; display: flex; justify-content: center; padding: 1.25rem 1rem 0; pointer-events: none; }
+    .nav-p { pointer-events: all; display: flex; align-items: center; gap: 0.25rem; background: rgba(11,46,39,0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--bd-sub); border-radius: 9999px; padding: 0.4rem 0.4rem 0.4rem 1rem; }
+    .nav-logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--tx); font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; margin-right: 0.375rem; }
+    .nav-links { display: flex; gap: 0.125rem; list-style: none; }
+    .nav-links a { display: block; padding: 0.35rem 0.825rem; border-radius: 9999px; color: var(--mu); text-decoration: none; font-size: 0.825rem; font-weight: 500; transition: color 0.3s var(--ex), background 0.3s var(--ex); }
+    .nav-links a:hover, .nav-links a.act { color: var(--tx); background: var(--sf-up); }
+    .nav-cta { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 1rem; background: var(--ac); color: #071e1a; border-radius: 9999px; text-decoration: none; font-size: 0.78rem; font-weight: 700; transition: transform 0.3s var(--sp), box-shadow 0.3s var(--ex); margin-left: 0.25rem; }
+    .nav-cta:hover { transform: scale(1.04); box-shadow: 0 0 22px var(--ac-glow); }
+    .hamburger { display: none; flex-direction: column; gap: 4.5px; cursor: pointer; padding: 0.5rem; border: none; background: none; margin-left: 0.25rem; }
+    .hamburger span { display: block; width: 18px; height: 1.5px; background: var(--tx); border-radius: 2px; transition: transform 0.35s var(--sp), opacity 0.25s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .mob-menu { display: none; position: fixed; inset: 0; background: rgba(7,30,26,0.96); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; }
+    .mob-menu.open { display: flex; }
+    .mob-menu a { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; color: var(--tx); text-decoration: none; padding: 0.625rem 2rem; opacity: 0; transform: translateY(22px); transition: opacity 0.45s var(--ex), transform 0.45s var(--ex), color 0.2s; }
+    .mob-menu.open a { opacity: 1; transform: translateY(0); }
+    .mob-menu.open a:nth-child(1) { transition-delay: 0.05s; }
+    .mob-menu.open a:nth-child(2) { transition-delay: 0.1s; }
+    .mob-menu.open a:nth-child(3) { transition-delay: 0.15s; }
+    .mob-menu.open a:nth-child(4) { transition-delay: 0.2s; }
+    .mob-menu a:hover { color: var(--ac); }
+    .mob-close { position: absolute; top: 2rem; right: 1.5rem; background: var(--sf-up); border: 1px solid var(--bd-sub); border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--mu); font-size: 1.2rem; text-decoration: none; }
+    .pg-hdr { padding: 6rem 1.5rem 4rem; text-align: center; }
+    .pg-lbl { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.875rem; border: 1px solid var(--bd); border-radius: 9999px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ac); margin-bottom: 1.5rem; }
+    .pg-ttl { font-size: clamp(2.25rem,5vw,4rem); font-weight: 800; letter-spacing: -0.038em; line-height: 1.05; margin-bottom: 1rem; }
+    .pg-sub { color: var(--mu); font-size: 1rem; line-height: 1.65; max-width: 520px; margin: 0 auto; }
+    .pg-date { display: inline-block; margin-top: 1.5rem; padding: 0.3rem 0.875rem; background: var(--sf); border: 1px solid var(--bd-sub); border-radius: 9999px; font-size: 0.78rem; color: var(--mu); }
+    .content { max-width: 800px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+    .policy-card { background: rgba(255,255,255,0.02); border: 1px solid var(--bd-sub); border-radius: 1.375rem; padding: 3px; margin-bottom: 1rem; }
+    .policy-inner { background: linear-gradient(145deg,rgba(255,255,255,0.04) 0%,rgba(255,255,255,0.015) 100%); border-radius: calc(1.375rem - 3px); padding: 2rem 2.25rem; box-shadow: inset 0 1px 1px rgba(255,255,255,0.06); }
+    .policy-ttl { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; color: var(--tx); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+    .policy-ttl-num { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; background: var(--ac-dim); border: 1px solid var(--bd); border-radius: 7px; font-size: 0.75rem; font-weight: 700; color: var(--ac); flex-shrink: 0; }
+    .policy-inner p { color: var(--mu); font-size: 0.9rem; line-height: 1.75; margin-bottom: 0.875rem; }
+    .policy-inner p:last-child { margin-bottom: 0; }
+    .policy-inner ul { color: var(--mu); font-size: 0.9rem; line-height: 1.75; padding-left: 0; list-style: none; }
+    .policy-inner ul li { padding: 0.25rem 0 0.25rem 1.25rem; position: relative; }
+    .policy-inner ul li::before { content: '—'; position: absolute; left: 0; color: var(--ac); opacity: 0.6; }
+    .policy-inner strong { color: var(--tx); font-weight: 600; }
+    .policy-inner a { color: var(--ac); text-decoration: none; opacity: 0.85; transition: opacity 0.2s; }
+    .policy-inner a:hover { opacity: 1; }
+    footer { border-top: 1px solid var(--bd-sub); padding: 2.75rem 1.5rem; }
+    .ft-i { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+    .ft-logo { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; color: var(--tx); font-weight: 700; font-size: 0.9rem; }
+    .ft-links { display: flex; flex-wrap: wrap; gap: 0.125rem; list-style: none; }
+    .ft-links a { display: block; padding: 0.35rem 0.7rem; color: var(--mu); text-decoration: none; font-size: 0.82rem; border-radius: 9999px; transition: color 0.25s, background 0.25s; }
+    .ft-links a:hover { color: var(--tx); background: var(--sf-up); }
+    .ft-cp { color: var(--mu); font-size: 0.77rem; width: 100%; text-align: center; margin-top: 1.375rem; padding-top: 1.375rem; border-top: 1px solid var(--bd-sub); }
+    .ft-cp a { color: inherit; text-decoration: none; }
+    .ft-cp a:hover { color: var(--ac); }
+    .rv { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ex), transform 0.7s var(--ex); }
+    .rv.vis { opacity: 1; transform: translateY(0); }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .pg-hdr { padding: 4rem 1.25rem 2.5rem; }
+      .content { padding: 0 1.25rem 4rem; }
+      .policy-inner { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="pw">
+
+<div class="mob-menu" id="mm">
+  <a href="index.html">Ana Sayfa</a>
+  <a href="privacy.html">Gizlilik</a>
+  <a href="terms.html">Şartlar</a>
+  <a href="support.html">Destek</a>
+  <a class="mob-close" id="mc" href="#">✕</a>
+</div>
+
+<header class="nav-o">
+  <nav class="nav-p" role="navigation" aria-label="Ana navigasyon">
+    <a href="index.html" class="nav-logo">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M14 2L3 6.5V13C3 19.5 7.5 25.5 14 27C20.5 25.5 25 19.5 25 13V6.5L14 2Z" fill="rgba(168,255,83,0.1)" stroke="#A8FF53" stroke-width="1.25" stroke-linejoin="round"/><circle cx="14" cy="12" r="3.5" fill="#A8FF53"/><circle cx="14" cy="12" r="1.5" fill="#0B2E27"/><path d="M14 15.5C11 18 10.5 21 10.5 21H17.5C17.5 21 17 18 14 15.5Z" fill="#A8FF53" opacity="0.55"/></svg>
+      PCO Master
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="privacy.html">Gizlilik</a></li>
+      <li><a href="terms.html" class="act">Şartlar</a></li>
+      <li><a href="support.html">Destek</a></li>
+    </ul>
+    <a href="support.html" class="nav-cta">Destek Al</a>
+    <button class="hamburger" id="hb" aria-label="Menüyü aç">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<section class="pg-hdr">
+  <div class="pg-lbl">Yasal</div>
+  <h1 class="pg-ttl">Kullanım Şartları</h1>
+  <p class="pg-sub">PCO Master uygulamasını kullanarak aşağıdaki şartları kabul etmiş sayılırsınız.</p>
+  <span class="pg-date">Son güncelleme: 1 Ocak 2026</span>
+</section>
+
+<main class="content" aria-label="Kullanım şartları içeriği">
+
+  <article class="policy-card rv">
+    <div class="policy-inner">
+      <h2 class="policy-ttl"><span class="policy-ttl-num">1</span>Taraflar ve Kapsam</h2>
+      <p>Bu Kullanım Şartları ("Şartlar"), PCO Master mobil uygulamasını ("Uygulama") kullanan bireysel kullanıcılar ve şirket hesapları ("Kullanıcı") ile uygulama sahibi arasındaki hukuki ilişkiyi düzenler.</p>
+      <p>Uygulamayı indirerek, kurarak veya kullanarak bu Şartları okuduğunuzu, anladığınızı ve kabul ettiğinizi beyan etmiş olursunuz. Bu Şartları kabul etmiyorsanız uygulamayı kullanmamanızı tavsiye ederiz.</p>
+    </div>
+  </article>
+
+  <article class="policy-card rv">
+    <div class="policy-inner">
+      <h2 class="policy-ttl"><span class="policy-ttl-num">2</span>Hizmetin Tanımı</h2>
+      <p>PCO Master, pest kontrol operatörleri (PCO) için geliştirilmiş B2B niteliğinde bir iOS mobil uygulamasıdır. Uygulama şu temel işlevleri sunar:</p>
+      <ul>
+        <li>QR kod tarama ile fare bait istasyonu ziyaret kaydı oluşturma</li>
+        <li>Yem durumu, aktivite bulguları ve fotoğraf ekleme</li>
+        <li>GPS ve pusula ile saha navigasyonu</li>
+        <li>Firma bazlı izole veri yönetimi</li>
+        <li>Ziyaret geçmişi görüntüleme ve raporlama</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="policy-card rv">
+    <div class="policy-inner">
+      <h2 class="policy-ttl"><span class="policy-ttl-num">3</span>Kullanıcı Hesabı ve Erişim</h2>
+      <p>Uygulamaya erişim telefon numarası ile SMS doğrulama (OTP) yöntemi ile sağlanır. Hesabınızın güvenliğinden siz sorumlusunuz.</p>
+      <p>Her kullanıcı hesabı belirli bir firmaya bağlıdır ve yalnızca o firmanın yöneticisi tarafından yetkilendirilebilir. Yetkisiz erişim girişimleri hesap askıya alınmasıyla sonuçlanabilir.</p>
+      <p>Hesap bilgilerinizin üçüncü şahıslarla paylaşılması yasaktır. Şüpheli aktivite fark etmeniz halinde derhal <a href="mailto:emrahsumer@gmail.com">emrahsumer@gmail.com</a> adresinden bize bildirin.</p>
+    </div>
+  </article>
+
+  <article class="policy-card rv">
+    <div class="policy-inner">
+      <h2 class="policy-ttl"><span class="policy-ttl-num">4</span>Kabul Edilebilir Kullanım</h2>
+      <p>Uygulamayı yalnızca yasal ve bu Şartlara uygun amaçlarla kullanmayı kabul edersiniz. Aşağıdaki eylemler kesinlikle yasaktır:</p>
+      <ul>
+        <li>Başka firmalara ait verilere yetkisiz erişim girişimi</li>
+        <li>Sahte veya yanıltıcı ziyaret kaydı oluşturma</li>
+        <li>Uygulamayı tersine mühendislik, decompile veya kaynak koda dönüştürme girişimi</li>
+        <li>Uygulamanın güvenlik mekanizmalarını aşmaya yönelik her türlü eylem</li>
+        <li>Sisteme aşırı yük bindirmeye yönelik otomatik sorgulama veya bot kullanımı</li>
+        <li>Uygulamanın üçüncü taraflara yeniden lisanslanması veya satılması</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="policy-card rv">
+    <div class="policy-inner">
+      <h2 class="policy-ttl"><span class="policy-ttl-num">5</span>Fikri Mülkiyet</h2>
+      <p>Uygulama, tasarımı, kodu, içeriği ve tüm bileşenleri uygulama sahibine aittir ve Türk Fikir ve Sanat Eserleri Kanunu ile uluslararası fikri mülkiyet mevzuatı kapsamında koruma altındadır.</p>
+      <p>Bu Şartlar kapsamında size yalnızca kişisel, münhasır olmayan, devredilemez, sınırlı bir kullanım lisansı verilmektedir. Bu lisans, uygulamayı kopyalama, dağıtma veya türev eser oluşturma hakkı tanımaz.</p>
+    </div>
+  </article>
+
+  <article class="policy-card rv">
+    <div class="policy-inner">
+      <h2 class="policy-ttl"><span class="policy-ttl-num">6</span>Sorumluluk Sınırlaması</h2>
+      <p>PCO Master, yürürlükteki mevzuatın izin verdiği azami ölçüde aşağıdaki durumlardan doğan zararlardan sorumlu değildir:</p>
+      <ul>
+        <li>İnternet bağlantısı kesilmesinden kaynaklanan veri kaybı veya senkronizasyon gecikmeleri</li>
+        <li>Kullanıcı hatası veya yetkisiz üçüncü şahıs erişiminden doğan kayıplar</li>
+        <li>Cihaz arızası, işletim sistemi güncellemeleri veya App Store politika değişikliklerinden doğan hizmet kesintileri</li>
+        <li>Dolaylı, tesadüfi veya sonuçsal zararlar</li>
+      </ul>
+      <p>Uygulamanın sağladığı tüm hizmetler "olduğu gibi" (as-is) sunulmaktadır. Belirli bir amaca uygunluk veya kesintisiz hizmet garantisi verilmemektedir.</p>
+    </div>
+  </article>
+
+  <article class="policy-card rv">
+    <div class="policy-inner">
+      <h2 class="policy-ttl"><span class="policy-ttl-num">7</span>Hizmet Değişiklikleri ve Fesih</h2>
+      <p>Uygulama sahibi, önceden bildirimde bulunmak kaydıyla uygulamanın özelliklerini, fiyatlandırmasını veya erişim koşullarını değiştirme hakkını saklı tutar. Önemli değişiklikler, kullanıcılara en az 14 gün önceden uygulama içi bildirim veya e-posta ile duyurulur.</p>
+      <p>Şartları ihlal etmeniz halinde hesabınız önceden bildirim yapılmaksızın askıya alınabilir veya sonlandırılabilir.</p>
+    </div>
+  </article>
+
+  <article class="policy-card rv">
+    <div class="policy-inner">
+      <h2 class="policy-ttl"><span class="policy-ttl-num">8</span>Uygulanacak Hukuk ve Yetki</h2>
+      <p>Bu Şartlar, Türkiye Cumhuriyeti hukuku kapsamında yorumlanır ve uygulanır. Bu Şartlardan doğacak uyuşmazlıklar için <strong>İstanbul Merkez Mahkemeleri ve İcra Müdürlükleri</strong> yetkilidir.</p>
+    </div>
+  </article>
+
+  <article class="policy-card rv">
+    <div class="policy-inner">
+      <h2 class="policy-ttl"><span class="policy-ttl-num">9</span>Apple Hükümleri</h2>
+      <p>PCO Master, Apple App Store üzerinden dağıtılan bir iOS uygulamasıdır. Uygulama ile ilgili bakım, destek, garanti iddiaları ve ürün uyumu talepleri için birincil muhatap <strong>uygulama sahibidir, Apple Inc. değildir.</strong></p>
+      <p>Apple, bu Şartların üçüncü taraf lehtarı olup Apple'ın Kullanım Koşulları ile App Store İnceleme Yönergeleri de geçerliliğini korur.</p>
+    </div>
+  </article>
+
+  <article class="policy-card rv">
+    <div class="policy-inner">
+      <h2 class="policy-ttl"><span class="policy-ttl-num">10</span>İletişim</h2>
+      <p>Bu Şartlarla ilgili sorularınız için:</p>
+      <p><strong>E-posta:</strong> <a href="mailto:emrahsumer@gmail.com">emrahsumer@gmail.com</a></p>
+      <p>Ayrıca <a href="support.html">Destek sayfamızı</a> ziyaret edebilir veya <a href="privacy.html">Gizlilik Politikamızı</a> inceleyebilirsiniz.</p>
+    </div>
+  </article>
+
+</main>
+
+<footer>
+  <div class="ft-i">
+    <a href="index.html" class="ft-logo">
+      <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><path d="M14 2L3 6.5V13C3 19.5 7.5 25.5 14 27C20.5 25.5 25 19.5 25 13V6.5L14 2Z" fill="rgba(168,255,83,0.1)" stroke="#A8FF53" stroke-width="1.25" stroke-linejoin="round"/><circle cx="14" cy="12" r="3.5" fill="#A8FF53"/><circle cx="14" cy="12" r="1.5" fill="#0B2E27"/><path d="M14 15.5C11 18 10.5 21 10.5 21H17.5C17.5 21 17 18 14 15.5Z" fill="#A8FF53" opacity="0.55"/></svg>
+      PCO Master
+    </a>
+    <ul class="ft-links">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="privacy.html">Gizlilik</a></li>
+      <li><a href="terms.html">Şartlar</a></li>
+      <li><a href="support.html">Destek</a></li>
+    </ul>
+    <div class="ft-cp">© 2026 PCO Master. Tüm hakları saklıdır. &nbsp;·&nbsp; <a href="mailto:emrahsumer@gmail.com">emrahsumer@gmail.com</a></div>
+  </div>
+</footer>
+
+</div>
+<script>
+  const hb = document.getElementById('hb');
+  const mm = document.getElementById('mm');
+  const mc = document.getElementById('mc');
+  function closeMenu() { mm.classList.remove('open'); hb.classList.remove('open'); document.body.style.overflow=''; }
+  hb.addEventListener('click', () => { const o = mm.classList.toggle('open'); hb.classList.toggle('open',o); document.body.style.overflow=o?'hidden':''; });
+  mc.addEventListener('click', e => { e.preventDefault(); closeMenu(); });
+  mm.querySelectorAll('a:not(#mc)').forEach(a => a.addEventListener('click', closeMenu));
+  const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vis'); obs.unobserve(x.target); } }), { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+  document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

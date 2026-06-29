@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCO Master — Saha Kontrol Uygulaması</title>
+  <meta name="description" content="Fare istasyonları için profesyonel iOS saha kontrol uygulaması. QR kod ile hızlı ziyaret kaydı, GPS navigasyon ve firma bazlı veri güvenliği.">
+  <meta property="og:title" content="PCO Master — Saha Kontrol Uygulaması">
+  <meta property="og:description" content="Fare istasyonları için profesyonel iOS saha kontrol uygulaması. QR kod ile hızlı ziyaret kaydı, GPS navigasyon ve firma bazlı veri güvenliği.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0B2E27; --bg-deep: #071e1a;
+      --sf: rgba(255,255,255,0.03); --sf-up: rgba(255,255,255,0.06);
+      --ac: #A8FF53; --ac-dim: rgba(168,255,83,0.1); --ac-glow: rgba(168,255,83,0.25);
+      --tx: #F2F7F4; --mu: rgba(242,247,244,0.5);
+      --bd: rgba(168,255,83,0.1); --bd-sub: rgba(255,255,255,0.06);
+      --sp: cubic-bezier(0.32,0.72,0,1); --ex: cubic-bezier(0.16,1,0.3,1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--tx); min-height: 100dvh; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(168,255,83,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(168,255,83,0.035) 1px, transparent 1px); background-size: 48px 48px; pointer-events: none; z-index: 0; }
+    body::after { content: ''; position: fixed; top: -250px; left: 50%; transform: translateX(-50%); width: 900px; height: 700px; background: radial-gradient(ellipse, rgba(168,255,83,0.07) 0%, transparent 68%); pointer-events: none; z-index: 0; }
+    .pw { position: relative; z-index: 1; }
+    /* NAV */
+    .nav-o { position: sticky; top: 0; z-index: 100; display: flex; justify-content: center; padding: 1.25rem 1rem 0; pointer-events: none; }
+    .nav-p { pointer-events: all; display: flex; align-items: center; gap: 0.25rem; background: rgba(11,46,39,0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--bd-sub); border-radius: 9999px; padding: 0.4rem 0.4rem 0.4rem 1rem; }
+    .nav-logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--tx); font-weight: 700; font-size: 0.875rem; letter-spacing: -0.01em; margin-right: 0.375rem; }
+    .nav-links { display: flex; gap: 0.125rem; list-style: none; }
+    .nav-links a { display: block; padding: 0.35rem 0.825rem; border-radius: 9999px; color: var(--mu); text-decoration: none; font-size: 0.825rem; font-weight: 500; transition: color 0.3s var(--ex), background 0.3s var(--ex); }
+    .nav-links a:hover, .nav-links a.act { color: var(--tx); background: var(--sf-up); }
+    .nav-cta { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 1rem; background: var(--ac); color: #071e1a; border-radius: 9999px; text-decoration: none; font-size: 0.78rem; font-weight: 700; transition: transform 0.3s var(--sp), box-shadow 0.3s var(--ex); margin-left: 0.25rem; }
+    .nav-cta:hover { transform: scale(1.04); box-shadow: 0 0 22px var(--ac-glow); }
+    .hamburger { display: none; flex-direction: column; gap: 4.5px; cursor: pointer; padding: 0.5rem; border: none; background: none; margin-left: 0.25rem; }
+    .hamburger span { display: block; width: 18px; height: 1.5px; background: var(--tx); border-radius: 2px; transition: transform 0.35s var(--sp), opacity 0.25s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .mob-menu { display: none; position: fixed; inset: 0; background: rgba(7,30,26,0.96); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; }
+    .mob-menu.open { display: flex; }
+    .mob-menu a { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; color: var(--tx); text-decoration: none; padding: 0.625rem 2rem; opacity: 0; transform: translateY(22px); transition: opacity 0.45s var(--ex), transform 0.45s var(--ex), color 0.2s; }
+    .mob-menu.open a { opacity: 1; transform: translateY(0); }
+    .mob-menu.open a:nth-child(1) { transition-delay: 0.05s; }
+    .mob-menu.open a:nth-child(2) { transition-delay: 0.1s; }
+    .mob-menu.open a:nth-child(3) { transition-delay: 0.15s; }
+    .mob-menu.open a:nth-child(4) { transition-delay: 0.2s; }
+    .mob-menu a:hover { color: var(--ac); }
+    .mob-close { position: absolute; top: 2rem; right: 1.5rem; background: var(--sf-up); border: 1px solid var(--bd-sub); border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--mu); font-size: 1.2rem; text-decoration: none; }
+    /* HERO */
+    .hero { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 5rem 1.5rem 6rem; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.875rem; border: 1px solid var(--bd); border-radius: 9999px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ac); margin-bottom: 2rem; opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ex), transform 0.7s var(--ex); }
+    .eyebrow.vis { opacity: 1; transform: translateY(0); }
+    .e-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ac); animation: pd 2s infinite; }
+    @keyframes pd { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(0.65); } }
+    .h1 { font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.038em; max-width: 900px; opacity: 0; transform: translateY(28px); transition: opacity 0.85s 0.1s var(--ex), transform 0.85s 0.1s var(--ex); }
+    .h1.vis { opacity: 1; transform: translateY(0); }
+    .h1 em { font-style: normal; color: var(--ac); }
+    .h1-sub { margin-top: 1.625rem; font-size: clamp(1rem, 2.5vw, 1.175rem); color: var(--mu); max-width: 560px; line-height: 1.7; font-weight: 400; opacity: 0; transform: translateY(18px); transition: opacity 0.7s 0.22s var(--ex), transform 0.7s 0.22s var(--ex); }
+    .h1-sub.vis { opacity: 1; transform: translateY(0); }
+    .h-acts { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 2.625rem; justify-content: center; opacity: 0; transform: translateY(18px); transition: opacity 0.7s 0.35s var(--ex), transform 0.7s 0.35s var(--ex); }
+    .h-acts.vis { opacity: 1; transform: translateY(0); }
+    /* BTNS */
+    .btn-p { display: inline-flex; align-items: center; gap: 0.625rem; padding: 0.875rem 1.5rem; background: var(--ac); color: #071e1a; border-radius: 9999px; text-decoration: none; font-weight: 700; font-size: 0.925rem; transition: transform 0.3s var(--sp), box-shadow 0.3s var(--ex); }
+    .btn-p:hover { transform: scale(1.04); box-shadow: 0 0 32px var(--ac-glow); }
+    .btn-p:active { transform: scale(0.97); }
+    .bi { width: 28px; height: 28px; border-radius: 50%; background: rgba(7,30,26,0.2); display: flex; align-items: center; justify-content: center; transition: transform 0.3s var(--sp); }
+    .btn-p:hover .bi { transform: translate(2px,-1px) scale(1.1); }
+    .btn-s { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.5rem; background: var(--sf); color: var(--tx); border: 1px solid var(--bd-sub); border-radius: 9999px; text-decoration: none; font-weight: 600; font-size: 0.925rem; transition: background 0.3s var(--ex), border-color 0.3s var(--ex); }
+    .btn-s:hover { background: var(--sf-up); border-color: var(--bd); }
+    /* SECTION */
+    .sec { padding: 7rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+    .s-lbl { display: inline-block; padding: 0.28rem 0.825rem; border: 1px solid var(--bd); border-radius: 9999px; font-size: 0.67rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ac); margin-bottom: 1.375rem; }
+    .s-ttl { font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 800; letter-spacing: -0.032em; line-height: 1.1; max-width: 640px; margin-bottom: 0.875rem; }
+    .s-dsc { color: var(--mu); font-size: 1.05rem; line-height: 1.68; max-width: 540px; margin-bottom: 3.5rem; }
+    /* BENTO */
+    .bento { display: grid; grid-template-columns: repeat(6,1fr); grid-auto-rows: minmax(190px,auto); gap: 0.875rem; }
+    .c-sh { background: rgba(255,255,255,0.02); border: 1px solid var(--bd-sub); border-radius: 1.375rem; padding: 3px; opacity: 0; transform: translateY(22px); transition: opacity 0.75s var(--ex), transform 0.75s var(--ex); }
+    .c-sh.vis { opacity: 1; transform: translateY(0); }
+    .c-co { background: linear-gradient(145deg,rgba(255,255,255,0.05) 0%,rgba(255,255,255,0.02) 100%); border-radius: calc(1.375rem - 3px); padding: 1.875rem; height: 100%; display: flex; flex-direction: column; box-shadow: inset 0 1px 1px rgba(255,255,255,0.07); transition: background 0.4s var(--ex); position: relative; overflow: hidden; }
+    .c-sh:hover .c-co { background: linear-gradient(145deg,rgba(255,255,255,0.07) 0%,rgba(255,255,255,0.03) 100%); }
+    .c-glow { position: absolute; top: -50px; right: -50px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle,rgba(168,255,83,0.1) 0%,transparent 70%); pointer-events: none; }
+    .cxl { grid-column: span 4; grid-row: span 2; }
+    .csm { grid-column: span 2; }
+    .c-ico { width: 42px; height: 42px; border-radius: 11px; background: var(--ac-dim); border: 1px solid var(--bd); display: flex; align-items: center; justify-content: center; margin-bottom: 1.375rem; flex-shrink: 0; }
+    .c-ttl { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; line-height: 1.3; }
+    .cxl .c-ttl { font-size: 1.55rem; margin-bottom: 0.75rem; }
+    .c-dsc { color: var(--mu); font-size: 0.875rem; line-height: 1.65; flex-grow: 1; }
+    .cxl .c-dsc { font-size: 1rem; }
+    /* TRUST */
+    .trust { padding: 6rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+    .t-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .t-stat { display: flex; align-items: baseline; gap: 0.5rem; margin-top: 2rem; }
+    .t-n { font-size: 3.25rem; font-weight: 800; letter-spacing: -0.04em; color: var(--ac); line-height: 1; }
+    .t-l { font-size: 0.875rem; color: var(--mu); font-weight: 500; }
+    .t-vis { background: rgba(255,255,255,0.02); border: 1px solid var(--bd-sub); border-radius: 1.5rem; padding: 3px; }
+    .t-vis-i { background: linear-gradient(145deg,rgba(255,255,255,0.04) 0%,rgba(255,255,255,0.01) 100%); border-radius: calc(1.5rem - 3px); padding: 2rem; box-shadow: inset 0 1px 1px rgba(255,255,255,0.06); }
+    .t-row { background: var(--sf); border: 1px solid var(--bd-sub); border-radius: 0.875rem; padding: 1.1rem 1.375rem; display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; transition: background 0.3s; }
+    .t-row.active { background: rgba(168,255,83,0.06); border-color: rgba(168,255,83,0.2); }
+    .t-row-ico { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .t-row-ico.ac { background: rgba(168,255,83,0.15); }
+    .t-row-ico.mu { background: rgba(255,255,255,0.05); }
+    .t-row-name { font-size: 0.8rem; font-weight: 600; margin-bottom: 2px; }
+    .t-row-sub { font-size: 0.7rem; color: var(--mu); }
+    /* CTA */
+    .cta-sec { padding: 5rem 1.5rem 7rem; text-align: center; }
+    .cta-inner { max-width: 680px; margin: 0 auto; }
+    .cta-sh { background: rgba(255,255,255,0.02); border: 1px solid var(--bd); border-radius: 2rem; padding: 3px; }
+    .cta-co { background: linear-gradient(135deg,rgba(168,255,83,0.06) 0%,rgba(255,255,255,0.02) 100%); border-radius: calc(2rem - 3px); padding: 4rem 2.5rem; box-shadow: inset 0 1px 1px rgba(255,255,255,0.07); }
+    .cta-ttl { font-size: clamp(1.8rem,4vw,2.8rem); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 0.875rem; }
+    .cta-sub { color: var(--mu); font-size: 1rem; line-height: 1.65; margin-bottom: 2rem; }
+    /* FOOTER */
+    footer { border-top: 1px solid var(--bd-sub); padding: 2.75rem 1.5rem; }
+    .ft-i { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+    .ft-logo { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; color: var(--tx); font-weight: 700; font-size: 0.9rem; }
+    .ft-links { display: flex; flex-wrap: wrap; gap: 0.125rem; list-style: none; }
+    .ft-links a { display: block; padding: 0.35rem 0.7rem; color: var(--mu); text-decoration: none; font-size: 0.82rem; border-radius: 9999px; transition: color 0.25s, background 0.25s; }
+    .ft-links a:hover { color: var(--tx); background: var(--sf-up); }
+    .ft-cp { color: var(--mu); font-size: 0.77rem; width: 100%; text-align: center; margin-top: 1.375rem; padding-top: 1.375rem; border-top: 1px solid var(--bd-sub); }
+    .ft-cp a { color: inherit; text-decoration: none; transition: color 0.2s; }
+    .ft-cp a:hover { color: var(--ac); }
+    /* REVEAL */
+    .rv { opacity: 0; transform: translateY(22px); transition: opacity 0.8s var(--ex), transform 0.8s var(--ex); }
+    .rv.vis { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.05s; } .d2 { transition-delay: 0.1s; } .d3 { transition-delay: 0.15s; } .d4 { transition-delay: 0.2s; } .d5 { transition-delay: 0.25s; }
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
+      .cxl, .csm { grid-column: span 1; grid-row: span 1; }
+      .t-grid { grid-template-columns: 1fr; }
+      .sec, .trust { padding: 4rem 1.25rem; }
+      .cta-co { padding: 2.5rem 1.5rem; }
+      .h1 { font-size: clamp(2.5rem,10vw,4rem); }
+    }
+  </style>
+</head>
+<body>
+<div class="pw">
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mm">
+  <a href="index.html">Ana Sayfa</a>
+  <a href="privacy.html">Gizlilik</a>
+  <a href="terms.html">Şartlar</a>
+  <a href="support.html">Destek</a>
+  <a class="mob-close" id="mc" href="#">✕</a>
+</div>
+
+<!-- NAV -->
+<header class="nav-o">
+  <nav class="nav-p" role="navigation" aria-label="Ana navigasyon">
+    <a href="index.html" class="nav-logo">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M14 2L3 6.5V13C3 19.5 7.5 25.5 14 27C20.5 25.5 25 19.5 25 13V6.5L14 2Z" fill="rgba(168,255,83,0.1)" stroke="#A8FF53" stroke-width="1.25" stroke-linejoin="round"/><circle cx="14" cy="12" r="3.5" fill="#A8FF53"/><circle cx="14" cy="12" r="1.5" fill="#0B2E27"/><path d="M14 15.5C11 18 10.5 21 10.5 21H17.5C17.5 21 17 18 14 15.5Z" fill="#A8FF53" opacity="0.55"/></svg>
+      PCO Master
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="act">Ana Sayfa</a></li>
+      <li><a href="privacy.html">Gizlilik</a></li>
+      <li><a href="terms.html">Şartlar</a></li>
+      <li><a href="support.html">Destek</a></li>
+    </ul>
+    <a href="support.html" class="nav-cta">Destek Al</a>
+    <button class="hamburger" id="hb" aria-label="Menüyü aç">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" aria-label="Ana bölüm">
+  <div class="eyebrow" id="ey"><span class="e-dot"></span>iOS Uygulaması · Pest Kontrol</div>
+  <h1 class="h1" id="ht">Fare istasyonları için<br><em>saha kontrol uygulaması</em></h1>
+  <p class="h1-sub" id="hs">PCO Master, pest kontrol operatörlerinin sahada ihtiyaç duyduğu her şeyi tek uygulamada sunar. QR ile hızlı kayıt, GPS navigasyon, firma bazlı güvenlik.</p>
+  <div class="h-acts" id="ha">
+    <a href="mailto:emrahsumer@gmail.com" class="btn-p">Demo Talep Et<span class="bi"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="#071e1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <a href="privacy.html" class="btn-s">Gizlilik Politikası</a>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec" aria-labelledby="feat-ttl">
+  <div class="s-lbl rv">Özellikler</div>
+  <h2 class="s-ttl rv d1" id="feat-ttl">Sahada ihtiyacınız olan her şey</h2>
+  <p class="s-dsc rv d2">Pest kontrol operatörleri için özel olarak tasarlandı. Hızlı, güvenilir, offline.</p>
+
+  <div class="bento" role="list">
+    <!-- QR — large -->
+    <article class="c-sh cxl d1" role="listitem">
+      <div class="c-co">
+        <div class="c-glow"></div>
+        <div class="c-ico">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="2" y="2" width="7" height="7" rx="1.5" stroke="#A8FF53" stroke-width="1.25"/><rect x="13" y="2" width="7" height="7" rx="1.5" stroke="#A8FF53" stroke-width="1.25"/><rect x="2" y="13" width="7" height="7" rx="1.5" stroke="#A8FF53" stroke-width="1.25"/><rect x="4" y="4" width="3" height="3" fill="#A8FF53"/><rect x="15" y="4" width="3" height="3" fill="#A8FF53"/><rect x="4" y="15" width="3" height="3" fill="#A8FF53"/><path d="M13 16h2m2 0h2m-4 2v2m4-2v2" stroke="#A8FF53" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="c-ttl">QR ile Hızlı<br>Ziyaret Kaydı</h3>
+        <p class="c-dsc">İstasyon QR kodunu okutun, ziyareti saniyeler içinde tamamlayın. Yem durumu (yerleştirildi / tüketildi), aktivite bulguları, istasyon koşulları, fotoğraf ve serbest notlarla eksiksiz bir kayıt oluşturun. Kağıt form yok, hata riski yok.</p>
+      </div>
+    </article>
+    <!-- GPS -->
+    <article class="c-sh csm d2" role="listitem">
+      <div class="c-co">
+        <div class="c-ico">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#A8FF53" stroke-width="1.25"/><circle cx="11" cy="11" r="2" fill="#A8FF53"/><path d="M11 3v2M11 17v2M3 11h2M17 11h2" stroke="#A8FF53" stroke-width="1.25" stroke-linecap="round"/></svg>
+        </div>
+        <h3 class="c-ttl">Pusula & GPS<br>Navigasyon</h3>
+        <p class="c-dsc">Büyük fabrika sahalarında bile kaybolmayın. İstasyon pusula yönü ve mesafe gösterimi.</p>
+      </div>
+    </article>
+    <!-- Security -->
+    <article class="c-sh csm d3" role="listitem">
+      <div class="c-co">
+        <div class="c-ico">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2L3 5.5V11C3 15.5 6.5 19.5 11 21C15.5 19.5 19 15.5 19 11V5.5L11 2Z" stroke="#A8FF53" stroke-width="1.25" stroke-linejoin="round"/><path d="M7 11l3 3 5-5" stroke="#A8FF53" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="c-ttl">Firma Bazlı<br>Veri İzolasyonu</h3>
+        <p class="c-dsc">Çok-kiracılı mimari. Her firma yalnızca kendi istasyon ve ziyaret verilerini görür.</p>
+      </div>
+    </article>
+    <!-- Offline -->
+    <article class="c-sh csm d4" role="listitem">
+      <div class="c-co">
+        <div class="c-ico">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5 9.5C3.5 9.5 2 10.7 2 12.5C2 14.2 3.3 15.5 5 15.5h12c1.7 0 3-1.3 3-3s-1.3-3-3-3" stroke="#A8FF53" stroke-width="1.25" stroke-linecap="round"/><path d="M14 7C13.1 5.2 11.6 4 9.5 4C7 4 5 6 5 8.5" stroke="#A8FF53" stroke-width="1.25" stroke-linecap="round"/><path d="M11 19v-5M9 16l2 3 2-3" stroke="#A8FF53" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="c-ttl">Offline<br>Çalışma</h3>
+        <p class="c-dsc">İnternet bağlantısı olmadan da kayıt alın. Bağlantı geldiğinde otomatik senkronize olur.</p>
+      </div>
+    </article>
+    <!-- History -->
+    <article class="c-sh csm d5" role="listitem">
+      <div class="c-co">
+        <div class="c-ico">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#A8FF53" stroke-width="1.25"/><path d="M11 7v4l3 2" stroke="#A8FF53" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="c-ttl">Ziyaret<br>Geçmişi</h3>
+        <p class="c-dsc">Her istasyonun tam ziyaret geçmişi. Kim, ne zaman, ne buldu, ne bıraktı — hepsi kayıt altında.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" aria-labelledby="trust-ttl">
+  <div class="t-grid">
+    <div>
+      <div class="s-lbl rv">Güvenlik</div>
+      <h2 class="s-ttl rv d1" id="trust-ttl">B2B İçin<br>Tasarlandı</h2>
+      <p class="s-dsc rv d2" style="margin-bottom:0;">PCO Master, birden fazla pest kontrol firmasının güvenle kullandığı çok-kiracılı bir platformdur. Her organizasyon, diğer firmaların verilerini hiçbir koşulda göremez.</p>
+      <div class="t-stat rv d3"><span class="t-n">100%</span><span class="t-l">Firma verisi izolasyonu</span></div>
+      <div class="t-stat rv d4"><span class="t-n">iOS</span><span class="t-l">iPhone uyumlu</span></div>
+    </div>
+    <div class="t-vis rv d2">
+      <div class="t-vis-i">
+        <div class="t-row active">
+          <div class="t-row-ico ac"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1L2 3.5V8C2 11.5 4.5 14.5 8 15.5C11.5 14.5 14 11.5 14 8V3.5L8 1Z" stroke="#A8FF53" stroke-width="1" stroke-linejoin="round"/></svg></div>
+          <div><div class="t-row-name">Sizin Firmanız</div><div class="t-row-sub">Tüm verileriniz erişilebilir</div></div>
+          <div style="margin-left:auto;width:8px;height:8px;border-radius:50%;background:#A8FF53;"></div>
+        </div>
+        <div class="t-row">
+          <div class="t-row-ico mu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="5" y="7" width="6" height="7" rx="1" stroke="rgba(242,247,244,0.3)" stroke-width="1"/><path d="M6 7V5a2 2 0 014 0v2" stroke="rgba(242,247,244,0.3)" stroke-width="1"/></svg></div>
+          <div><div class="t-row-name" style="color:var(--mu)">Firma B</div><div class="t-row-sub">İzole · Erişim yok</div></div>
+          <div style="margin-left:auto;"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="5" y="7" width="6" height="7" rx="1" stroke="rgba(242,247,244,0.25)" stroke-width="1"/><path d="M6 7V5a2 2 0 014 0v2" stroke="rgba(242,247,244,0.25)" stroke-width="1"/></svg></div>
+        </div>
+        <div class="t-row" style="margin-bottom:0">
+          <div class="t-row-ico mu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="5" y="7" width="6" height="7" rx="1" stroke="rgba(242,247,244,0.3)" stroke-width="1"/><path d="M6 7V5a2 2 0 014 0v2" stroke="rgba(242,247,244,0.3)" stroke-width="1"/></svg></div>
+          <div><div class="t-row-name" style="color:var(--mu)">Firma C</div><div class="t-row-sub">İzole · Erişim yok</div></div>
+          <div style="margin-left:auto;"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="5" y="7" width="6" height="7" rx="1" stroke="rgba(242,247,244,0.25)" stroke-width="1"/><path d="M6 7V5a2 2 0 014 0v2" stroke="rgba(242,247,244,0.25)" stroke-width="1"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec" aria-label="İletişim">
+  <div class="cta-inner">
+    <div class="cta-sh rv">
+      <div class="cta-co">
+        <div class="s-lbl" style="margin-bottom:1.5rem;">Başlayın</div>
+        <h2 class="cta-ttl">Sahayı kontrol altına alın</h2>
+        <p class="cta-sub">Demo erişimi veya teknik bilgi için bizimle iletişime geçin.</p>
+        <a href="mailto:emrahsumer@gmail.com" class="btn-p" style="justify-content:center;margin:0 auto;">İletişime Geç<span class="bi"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="#071e1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-i">
+    <a href="index.html" class="ft-logo">
+      <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><path d="M14 2L3 6.5V13C3 19.5 7.5 25.5 14 27C20.5 25.5 25 19.5 25 13V6.5L14 2Z" fill="rgba(168,255,83,0.1)" stroke="#A8FF53" stroke-width="1.25" stroke-linejoin="round"/><circle cx="14" cy="12" r="3.5" fill="#A8FF53"/><circle cx="14" cy="12" r="1.5" fill="#0B2E27"/><path d="M14 15.5C11 18 10.5 21 10.5 21H17.5C17.5 21 17 18 14 15.5Z" fill="#A8FF53" opacity="0.55"/></svg>
+      PCO Master
+    </a>
+    <ul class="ft-links">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="privacy.html">Gizlilik</a></li>
+      <li><a href="terms.html">Şartlar</a></li>
+      <li><a href="support.html">Destek</a></li>
+    </ul>
+    <div class="ft-cp">© 2026 PCO Master. Tüm hakları saklıdır. &nbsp;·&nbsp; <a href="mailto:emrahsumer@gmail.com">emrahsumer@gmail.com</a></div>
+  </div>
+</footer>
+
+</div>
+<script>
+  const hb = document.getElementById('hb');
+  const mm = document.getElementById('mm');
+  const mc = document.getElementById('mc');
+  function openMenu() { mm.classList.add('open'); hb.classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeMenu() { mm.classList.remove('open'); hb.classList.remove('open'); document.body.style.overflow=''; }
+  hb.addEventListener('click', () => mm.classList.contains('open') ? closeMenu() : openMenu());
+  mc.addEventListener('click', e => { e.preventDefault(); closeMenu(); });
+  mm.querySelectorAll('a:not(#mc)').forEach(a => a.addEventListener('click', closeMenu));
+
+  // Hero reveal
+  requestAnimationFrame(() => {
+    setTimeout(() => document.getElementById('ey').classList.add('vis'), 80);
+    setTimeout(() => document.getElementById('ht').classList.add('vis'), 190);
+    setTimeout(() => document.getElementById('hs').classList.add('vis'), 340);
+    setTimeout(() => document.getElementById('ha').classList.add('vis'), 470);
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.rv, .c-sh').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
